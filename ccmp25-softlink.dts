@@ -205,7 +205,7 @@
 	vdd-supply =  <&scmi_vddcore>;
 	vdda18-supply = <&scmi_v1v8>;
 	status = "okay";
-	st,transparent;	/* 强制启用passthrough模式 */
+	/* st,transparent;	 强制启用passthrough模式 */
 
 	ports {
 		#address-cells = <1>;
@@ -214,9 +214,9 @@
 			reg = <0>;
 			csi_sink: endpoint {
 				remote-endpoint = <&ov2740_mipi_ep>;
-				data-lanes = <0 1>;
-				bus-type = <4>;
-				st,isp-disabled; /* 禁用ISP处理 */
+				/* stm32-csi needs 1-based lane ids: <1 2> (0 gives "Invalid lane id") */
+				data-lanes = <1 2>;
+				bus-type = <4>;	/* MEDIA_BUS_TYPE_CSI2_DPHY */
 			};
 		};
 		port@1 {
@@ -272,9 +272,11 @@
 		dovdd-supply = <&scmi_v1v8>;
 		dvdd-supply   = <&reg_1v2>;
 
-		/* CSI_RESET */
-		/* reset-gpios or	powerdown-gpios = <&gpiog 7 (GPIO_ACTIVE_LOW | GPIO_PUSH_PULL)>; */
-		status = "okay";
++		/*
++		 * reset / powerdown / supplies are hard-wired on this board, so no
++		 * reset-gpios / powerdown-gpios are described. If a GPIO is ever used:
++		 * reset-gpios = <&gpiog 7 (GPIO_ACTIVE_LOW | GPIO_PUSH_PULL)>;
++		 */
 
 		port {
 			ov2740_mipi_ep: endpoint {
