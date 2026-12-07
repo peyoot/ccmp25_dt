@@ -272,11 +272,11 @@
 		dovdd-supply = <&scmi_v1v8>;
 		dvdd-supply   = <&reg_1v2>;
 
-+		/*
-+		 * reset / powerdown / supplies are hard-wired on this board, so no
-+		 * reset-gpios / powerdown-gpios are described. If a GPIO is ever used:
-+		 * reset-gpios = <&gpiog 7 (GPIO_ACTIVE_LOW | GPIO_PUSH_PULL)>;
-+		 */
+		/*
+		 * reset / powerdown / supplies are hard-wired on this board, so no
+		 * reset-gpios / powerdown-gpios are described. If a GPIO is ever used:
+		 * reset-gpios = <&gpiog 7 (GPIO_ACTIVE_LOW | GPIO_PUSH_PULL)>;
+		 */
 
 		port {
 			ov2740_mipi_ep: endpoint {
